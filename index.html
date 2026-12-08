@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mosae Motoren – Occasions in Maastricht</title>
+<link rel="icon" type="image/png" href="img/icoon.png">
+<link rel="apple-touch-icon" href="img/icoon.png">
+<meta property="og:image" content="img/logo-schild.webp">
+<meta name="description" content="Mosae Motoren: zorgvuldig geselecteerde premium motoren en persoonlijk advies in Maastricht. Alleen op afspraak.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Barlow:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+
+<!-- ======================= HEADER ======================= -->
+<header>
+  <div class="wrap nav">
+    <a href="#top" class="logo" aria-label="Mosae Motoren home">
+      <img src="img/logo.png" alt="Mosae Motoren – Occasions · Maastricht" width="1018" height="180">
+    </a>
+    <ul id="menu">
+      <li><a href="#collectie">Collectie</a></li>
+      <li><a href="#over-ons">Over ons</a></li>
+      <!-- <li><a href="#reviews">Reviews</a></li> -->
+
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="#contact" class="btn btn-primary arrow">Afspraak maken</a>
+    <button class="menu-btn" aria-label="Menu" onclick="document.getElementById('menu').classList.toggle('open')">☰</button>
+  </div>
+</header>
+
+<!-- ======================= HERO ======================= -->
+<section class="hero" id="top">
+  <div class="wrap">
+   <div>
+    <div class="eyebrow">Occasions · Maastricht</div>
+    <h1>Mosae <b>Motoren</b></h1>
+    <div class="pill"><i></i>Bezoek uitsluitend op afspraak, zo kunnen wij u optimaal van dienst zijn.</div>
+    <div class="hero-cta">
+      <a href="#collectie" class="btn btn-primary arrow">Bekijk collectie</a>
+      <a href="#contact" class="btn btn-ghost">Afspraak inplannen</a>
+    </div>
+    <div class="stats">
+      <div><strong id="stat-stock">0</strong><span>Op voorraad</span></div>
+      <div><strong>100%</strong><span>Gecontroleerd</span></div>
+      <div><strong>1-op-1</strong><span>Persoonlijk advies</span></div>
+    </div>
+   </div>
+    <div class="crest"><img src="img/logo-schild.webp" alt="Mosae Motoren schild" width="1600" height="2000"></div>
+  </div>
+</section>
+
+<!-- ======================= USP BAR ======================= -->
+<div class="usps">
+  <div class="wrap">
+    <div class="usp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/><path d="M8 11l2 2 4-4"/></svg><div><strong>Zorgvuldig geselecteerd</strong><span>Elke motor vooraf gecontroleerd</span></div></div>
+    <div class="usp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><div><strong>Garantie mogelijk</strong><span>Op geselecteerde modellen</span></div></div>
+    <div class="usp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg><div><strong>Persoonlijk advies</strong><span>Van een vast aanspreekpunt</span></div></div>
+    <div class="usp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg><div><strong>Uw motor verkopen?</strong><span>Inruil, inkoop of consignatie</span></div></div>
+  </div>
+</div>
+
+<!-- ======================= COLLECTIE ======================= -->
+<section id="collectie">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="eyebrow">Actuele voorraad</div><h2>Onze collectie</h2></div>    </div>
+    <div class="filters" id="filters"></div>
+    <div class="sort">Sorteren
+      <select id="sort">
+        <option value="std">Standaard</option>
+        <option value="pa">Prijs: laag – hoog</option>
+        <option value="pd">Prijs: hoog – laag</option>
+        <option value="km">Kilometerstand: laag – hoog</option>
+        <option value="kmd">Kilometerstand: hoog – laag</option>
+        <option value="yr">Bouwjaar: nieuw – oud</option>
+        <option value="yra">Bouwjaar: oud – nieuw</option>
+      </select>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<!-- ======================= OVER ONS ======================= -->
+<section class="about" id="over-ons">
+  <div class="wrap split">
+    <div>
+      <div class="eyebrow">Over ons</div>
+      <h2>Passie voor motoren, <em>aan de Maas.</em></h2>
+      <p style="color:var(--muted);margin-bottom:1.6rem;max-width:560px">
+        Mosae – Latijn voor de Maas – staat voor waar wij vandaan komen. Wij kiezen iedere motor in onze collectie zelf uit. Voordat een motor in onze collectie komt, testen en controleren we hem grondig. Wij werken op afspraak, dit omdat we dan alle tijd hebben voor uw vragen, een proefrit en een eerlijk advies.
+      </p>
+      <ul class="checks">
+        <li>Kwalitatieve occasions</li>
+        <li>Garantie mogelijk op geselecteerde modellen</li>
+        <li>Inruil / inkoop / consignatie mogelijk</li>
+        <li>Zoekopdrachten op aanvraag mogelijk</li>
+      </ul>
+    </div>
+    <div class="photo">
+      <!-- object-position 50% 70%: beeld iets omlaag, zodat de motor met de velgen beter in beeld is -->
+      <img src="img/showroom.jpg" alt="Kawasaki Z900 bij zonsondergang in het Limburgse landschap" width="1500" height="2000" loading="lazy" style="object-position:50% 70%">
+    </div>
+  </div>
+</section>
+
+<!-- ======================= CONSIGNATIE ======================= -->
+<section class="consign" id="consignatie">
+  <div class="wrap">
+    <div class="c-head">
+      <div>
+        <div class="eyebrow">Consignatie</div>
+        <h2>Uw motor <em>laten verkopen?</em></h2>
+      </div>
+      <p>Wilt u uw motor verkopen, maar zonder gedoe met kijkers, proefritten en onderhandelen? Dan verkopen wij hem in consignatie voor u. Uw motor krijgt een plek in onze collectie en wij regelen de hele verkoop.</p>
+    </div>
+    <ol class="steps">
+      <li>
+        <span class="num">01</span>
+        <h3>Motor laten bekijken</h3>
+        <p>U maakt een afspraak. Wij bekijken en controleren uw motor en bepalen samen een realistische vraagprijs.</p>
+      </li>
+      <li>
+        <span class="num">02</span>
+        <h3>Afspraken vastleggen</h3>
+        <p>Alles leggen we schriftelijk vast: de vraagprijs, wat u ontvangt, de looptijd en de verzekering. Zo weet u precies waar u aan toe bent.</p>
+      </li>
+      <li>
+        <span class="num">03</span>
+        <h3>Wij verkopen hem voor u</h3>
+        <p>Uw motor komt in onze collectie. Wij doen de bezichtigingen, proefritten en de afhandeling. Na de verkoop ontvangt u het afgesproken bedrag.</p>
+      </li>
+    </ol>
+    <div class="c-foot">
+      <p>Wij nemen alleen motoren aan die passen bij onze collectie.</p>
+      <a class="btn btn-primary arrow" href="#contact" data-topic="consignatie">Bespreek de mogelijkheden</a>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= REVIEWS =======================
+     Tijdelijk verborgen (nog geen reviews). Weer tonen?
+     Haal 'hidden' hieronder weg en zet het menu-item 'Reviews' terug. -->
+<section class="reviews" id="reviews" hidden>
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="eyebrow">Klantbeoordelingen</div><h2>Wat klanten zeggen</h2></div>
+      <a class="score" href="#" target="_blank" rel="noopener">
+        <strong>5.0</strong>
+        <div><span class="stars">★★★★★</span><small>[aantal] Google-reviews</small></div>
+      </a>
+    </div>
+    <div class="rgrid">
+      <!-- VOORBEELDEN: vervang door echte reviews van je Google-bedrijfsprofiel -->
+      <div class="review"><span class="stars">★★★★★</span><p>"[Plaats hier een echte klantreview van Google.]"</p><div class="who"><i>A</i><div>[Naam klant]<small>[datum] · Google</small></div></div></div>
+      <div class="review"><span class="stars">★★★★★</span><p>"[Plaats hier een echte klantreview van Google.]"</p><div class="who"><i>B</i><div>[Naam klant]<small>[datum] · Google</small></div></div></div>
+      <div class="review"><span class="stars">★★★★★</span><p>"[Plaats hier een echte klantreview van Google.]"</p><div class="who"><i>C</i><div>[Naam klant]<small>[datum] · Google</small></div></div></div>
+    </div>
+    <p class="note">Bovenstaande vakken zijn plaatshouders — vul ze met echte reviews.</p>
+  </div>
+</section>
+
+<!-- ======================= CONTACT ======================= -->
+<section class="contact" id="contact">
+  <div class="wrap split">
+    <div>
+      <div class="eyebrow">Contact</div>
+      <h2>Afspraak inplannen</h2>
+      <p style="color:var(--muted)">Interesse in een motor, een proefrit maken of uw motor inruilen of laten verkopen? Stuur een bericht of bel ons direct. We reageren zo snel mogelijk.</p>
+      <div class="cinfo">
+        <a href="tel:+31639893466"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><div><small>Telefoon / WhatsApp</small><strong>06 39 89 34 66</strong></div></a>
+        <a href="mailto:info@mosaemotoren.nl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg><div><small>E-mail</small><strong>info@mosaemotoren.nl</strong></div></a>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-6 8-12a8 8 0 0 0-16 0c0 6 8 12 8 12z"/><circle cx="12" cy="10" r="3"/></svg><div><small>Locatie</small><strong>Peppelhoven 8, 6225 GZ Maastricht</strong></div></div>
+      </div>
+    </div>
+    <form id="form">
+      <h3>Stuur een bericht</h3>
+      <label>Waar gaat het over?
+        <select name="onderwerp" id="topic">
+          <option value="motor">Interesse in een motor</option>
+          <option value="inruil">Motor inruilen of aan ons verkopen</option>
+          <option value="consignatie">Motor laten verkopen (consignatie)</option>
+          <option value="zoekopdracht">Zoekopdracht: ik zoek een specifieke motor</option>
+          <option value="anders">Iets anders</option>
+        </select>
+      </label>
+      <label>Naam<input name="naam" autocomplete="name" required></label>
+      <div class="row2">
+        <label>E-mail<input name="email" type="email" autocomplete="email" required></label>
+        <label><span>Telefoon <span class="opt">(optioneel)</span></span><input name="tel" type="tel" autocomplete="tel"></label>
+      </div>
+      <label>Bericht<textarea name="bericht" required></textarea></label>
+      <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn btn-primary arrow" type="submit">Verstuur bericht</button>
+      <p class="form-status" role="status" hidden></p>
+      <p class="form-note">Wij gebruiken uw gegevens alleen om op uw bericht te reageren. Lees ons <a href="privacybeleid.html">privacybeleid</a>.</p>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap f-top">
+    <div class="f-brand">
+      <a href="#top" class="f-logo" aria-label="Mosae Motoren"><span class="shield"><img src="img/logo-schild.webp" alt="Mosae Motoren" width="1600" height="2000"></span><span class="f-word"><img src="img/logo.png" alt="" width="1018" height="180"></span></a>
+      <p>Persoonlijke motorhandel op afspraak in Maastricht. Een zorgvuldig geselecteerd aanbod van kwalitatieve occasions, vooraf getest en gecontroleerd.</p>
+      <a class="f-social" href="https://www.instagram.com/mosaemotoren/" target="_blank" rel="noopener" aria-label="Volg Mosae Motoren op Instagram">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="1" fill="currentColor" stroke="none"/></svg>
+        <span>Volg ons op Instagram</span>
+      </a>
+      <small>KvK 42225546 · BTW NL005599334B89</small>
+    </div>
+    <nav class="f-col" aria-label="Navigatie">
+      <h4>Navigatie</h4>
+      <ul>
+        <li><a href="#collectie">Collectie</a></li>
+        <li><a href="#over-ons">Over ons</a></li>
+        <li><a href="#contact">Afspraak maken</a></li>
+      </ul>
+    </nav>
+    <nav class="f-col" aria-label="Juridisch">
+      <h4>Juridisch</h4>
+      <ul>
+        <li><a href="disclaimer.html">Disclaimer</a></li>
+        <li><a href="algemene-voorwaarden.html">Algemene voorwaarden</a></li>
+        <li><a href="privacybeleid.html">Privacybeleid</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="f-bottom">
+    <div class="wrap">© <span id="yr"></span> Mosae Motoren — Maastricht</div>
+  </div>
+</footer>
+
+<!-- De voorraad staat in js/motoren.js, het formulier in js/formulier.js -->
+<script src="js/motoren.js"></script>
+<script src="js/formulier.js"></script>
+<script>
+let merk = "Alle", sortering = "std";
+
+function renderFilters(){
+  const telling = MOTOREN.reduce((a,m)=>(a[m.merk]=(a[m.merk]||0)+1,a),{});
+  const merken = Object.keys(telling).sort((a,b)=>telling[b]-telling[a]);
+  const el = document.getElementById("filters");
+  el.innerHTML = [`<button data-m="Alle">Alle (${MOTOREN.length})</button>`, ...merken.map(m=>`<button data-m="${m}">${m} (${telling[m]})</button>`)].join("");
+  el.querySelectorAll("button").forEach(b=>{
+    b.classList.toggle("active", b.dataset.m===merk);
+    b.onclick=()=>{merk=b.dataset.m;renderFilters();renderGrid();};
+  });
+}
+function renderGrid(){
+  let lijst = MOTOREN.filter(m=>merk==="Alle"||m.merk===merk);
+  const n = (v,leeg) => v==null ? leeg : v;   // onbekende waarden achteraan sorteren
+  const s = {pa:(a,b)=>n(a.prijs,1e9)-n(b.prijs,1e9), pd:(a,b)=>n(b.prijs,-1)-n(a.prijs,-1), km:(a,b)=>n(a.km,1e9)-n(b.km,1e9), kmd:(a,b)=>n(b.km,-1)-n(a.km,-1), yr:(a,b)=>n(b.jaar,0)-n(a.jaar,0), yra:(a,b)=>n(a.jaar,1e9)-n(b.jaar,1e9)}[sortering];
+  if(s) lijst=[...lijst].sort(s);
+  const g = document.getElementById("grid");
+  if(!lijst.length){g.innerHTML='<p class="empty">Geen motoren gevonden.</p>';return;}
+  g.innerHTML = lijst.map(m=>{
+    const res = m.status==="gereserveerd";
+    const badge = m.status ? `<span class="badge ${res?'res':''}">${STATUS_LABEL[m.status]}</span>`:"";
+    const foto = m.fotos && m.fotos[0];
+    const img = foto ? `<img src="${esc(foto)}" alt="${esc(m.merk+' '+m.model)}" loading="lazy">` : BIKE_SVG;
+    const meta = [m.km!=null?kmTekst(m.km):'', m.jaar||''].filter(Boolean).map(t=>`<span>${t}</span>`).join("");
+    return `<a class="card" href="motor.html?id=${encodeURIComponent(m.id)}">
+      <div class="img">${badge}${img}</div>
+      <div class="body">
+        <div class="brand">${esc(m.merk)}</div>
+        <h3>${esc(m.model)}${m.extra?`<br><span style="font-weight:500;color:var(--muted);font-size:.9rem">${esc(m.extra)}</span>`:''}</h3>
+        <div class="meta">${meta}</div>
+        <div class="price"><strong>${prijsTekst(m)}</strong><small>Bekijk details →</small></div>
+      </div></a>`;
+  }).join("");
+}
+document.getElementById("sort").onchange=e=>{sortering=e.target.value;renderGrid();};
+document.getElementById("stat-stock").textContent = MOTOREN.filter(m=>m.status!=="gereserveerd").length;
+document.getElementById("yr").textContent = new Date().getFullYear();
+
+koppelFormulier(document.getElementById("form"));
+
+/* knoppen met data-topic kiezen alvast het juiste onderwerp in het formulier */
+document.querySelectorAll("[data-topic]").forEach(a => a.addEventListener("click", () => {
+  document.getElementById("topic").value = a.dataset.topic;
+}));
+document.querySelectorAll("#menu a").forEach(a=>a.onclick=()=>document.getElementById("menu").classList.remove("open"));
+renderFilters();renderGrid();
+</script>
+</body>
+</html>
