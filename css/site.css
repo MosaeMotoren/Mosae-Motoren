@@ -72,8 +72,9 @@ header{border-top:3px solid var(--accent)}
 .hero h1 b{color:var(--accent);font-weight:900}
 .crest{justify-self:center;width:min(100%,420px)}
 /* de logo-bestanden hebben een zwarte achtergrond: 'lighten' laat die wegvallen tegen de pagina */
-.crest img,.logo img{mix-blend-mode:lighten}
-.crest img{width:100%;height:auto}
+.logo img{mix-blend-mode:lighten}
+/* schild: doorzichtige PNG, niet doorschemerend; marges houden dezelfde grootte en plek als de oude versie */
+.crest img{display:block;width:67.75%;height:auto;margin:19.5% auto}
 .pill{display:inline-flex;align-items:center;gap:.6rem;background:rgba(0,0,0,.5);border:1px solid var(--line);padding:.55rem 1rem;border-radius:999px;font-size:.9rem;color:#ddd;margin-bottom:1.6rem}
 .pill i{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
 .hero-cta{display:flex;gap:.8rem;flex-wrap:wrap}
