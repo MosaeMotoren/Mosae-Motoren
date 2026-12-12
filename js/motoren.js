@@ -52,7 +52,7 @@ const MOTOREN = [
 
 Deze Z900 heeft het Performance-pakket, met een Akrapovič-uitlaat, een buddyseat-cover en een smoked windscherm. Dat geeft hem een sportieve look en het geluid dat bij deze motor hoort.
 
-Op deze motor krijgt u 3 maanden of 3.000 km garantie op het motorblok en de versnellingsbak. Interesse? Maak een afspraak om hem te bekijken en een proefrit te maken.`,
+Op deze motor krijgt u 3 maanden of 3.000 km garantie op het motorblok en de versnellingsbak. Interesse, of wilt u meer informatie of foto's? Neem contact met ons op voor een afspraak of proefrit, of stel gerust uw vraag.`,
     opties: [
       "ECU geflasht (met factuur)",
       "Quickshifter (met factuur)",
