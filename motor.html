@@ -102,6 +102,7 @@ if (!m) {
     ["Bouwjaar", m.jaar], ["Kilometerstand", m.km, kmTekst], ["Motorinhoud", s.cc, v => v + " cc"],
     ["Vermogen", s.vermogen], ["Aantal cilinders", s.cilinders], ["Transmissie", s.transmissie],
     ["Kleur", s.kleur], ["Rijbewijs", s.apk], ["Garantie", s.garantie],
+    ...(m.inruil === false ? [["Inruil", "Op dit moment niet mogelijk"]] : []),
   ].map(([k, v, f]) => `<div class="spec"><span>${k}</span><strong>${toon(v, f)}</strong></div>`).join("");
 
   const omschrijving = leeg(m.omschrijving)
@@ -146,7 +147,7 @@ if (!m) {
         <a class="btn btn-primary arrow d-btn" href="#interesse">Afspraak maken</a>
         <a class="d-line" href="${TEL_LINK}">${ICON.tel}<span>Bel / WhatsApp · ${TEL}</span></a>
         <a class="d-line" href="mailto:${MAIL}?subject=${encodeURIComponent("Vraag over " + motorNaam(m))}">${ICON.mail}<span>${MAIL}</span></a>
-        <p class="d-usp">Inruil mogelijk · Garantie mogelijk op geselecteerde modellen · Alleen op afspraak</p>
+        <p class="d-usp">${m.inruil === false ? "Inruil bij deze motor niet mogelijk" : "Inruil mogelijk"} · ${!leeg(s.garantie) && !/^(geen|nee)/i.test(s.garantie) ? esc(s.garantie) + " garantie" : "Garantie mogelijk op geselecteerde modellen"} · Alleen op afspraak</p>
       </aside>
     </div>
 
@@ -183,7 +184,8 @@ if (!m) {
           <label><span>Telefoon <span class="opt">(optioneel)</span></span><input name="tel" type="tel" autocomplete="tel"></label>
           <label>Waar gaat het over?
             <select name="onderwerp">
-              <option value="afspraak">Afspraak / bezichtiging</option>              <option value="inruil">Inruil van mijn motor</option>
+              <option value="afspraak">Afspraak / bezichtiging</option>
+              ${m.inruil === false ? "" : `<option value="inruil">Inruil van mijn motor</option>`}
               <option value="vraag">Een vraag over deze motor</option>
             </select>
           </label>

@@ -12,6 +12,7 @@
    jaar, km     bouwjaar en kilometerstand (getal, of null als nog onbekend)
    prijs        getal zonder punt, bijv. 9999 (of null = "Prijs volgt")
    status       "" | "topmodel" | "gereserveerd" | "binnenkort"
+   inruil       false = inruil bij deze motor niet mogelijk (weglaten of true = wel mogelijk)
    fotos        lijst met foto's, de eerste is de hoofdfoto
                 bijv. ["img/motoren/z900-1.jpg", "img/motoren/z900-2.jpg"]
    specs        technische gegevens (leeg laten = "–" op de pagina)
@@ -29,7 +30,14 @@ const MOTOREN = [
     km: 10708,
     prijs: 9400,
     status: "",
-    fotos: ["img/motoren/z900-fotos-volgen.jpg"], // tijdelijk; vervangen door echte foto's
+    fotos: [
+      "img/motoren/z900-1.jpg",
+      "img/motoren/z900-2.jpg",
+      "img/motoren/z900-3.jpg",
+      "img/motoren/z900-4.jpg",
+      "img/motoren/z900-5.jpg",
+      "img/motoren/z900-6.jpg"
+    ], // reservefoto voor een volgende motor zonder foto's: "img/motoren/z900-fotos-volgen.jpg"
     specs: {
       type: "Naked bike",          // bijv. "Naked bike"
       cc: 948,                     // motorinhoud, bijv. 948
