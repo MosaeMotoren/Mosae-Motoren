@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pagina niet gevonden – Mosae Motoren</title>
+<!-- Foutpagina: GitHub Pages toont deze vanzelf bij een verkeerde link. Alle paden beginnen met / zodat ze overal werken. -->
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="/img/icoon.png">
+<link rel="apple-touch-icon" href="/img/icoon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Barlow:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/site.css">
+<style>
+  .page404{width:100%;min-height:calc(100vh - 80px);display:grid;place-items:center;text-align:center;padding:130px 0 80px}
+  .page404>.wrap{width:100%;margin:0 auto}
+  .page404 .crest404{width:min(46%,170px);margin:0 auto 1.6rem}
+  .page404 .crest404 img{display:block;width:100%;height:auto}
+  .page404 h1{font-size:clamp(2.4rem,6vw,3.8rem);margin:.5rem 0 1rem}
+  .page404 h1 b{color:var(--accent);font-weight:900}
+  .page404 p{color:var(--muted);max-width:34rem;margin:0 auto 2rem}
+  .page404 .hero-cta{justify-content:center}
+</style>
+</head>
+<body>
+
+<!-- ======================= HEADER ======================= -->
+<header>
+  <div class="wrap nav">
+    <a href="/" class="logo" aria-label="Mosae Motoren home">
+      <img src="/img/logo.png" alt="Mosae Motoren – Occasions · Maastricht" width="1018" height="180">
+    </a>
+    <ul id="menu">
+      <li><a href="/#collectie">Collectie</a></li>
+      <li><a href="/#over-ons">Over ons</a></li>
+      <li><a href="/#contact">Contact</a></li>
+    </ul>
+    <a href="/#contact" class="btn btn-primary arrow">Afspraak maken</a>
+    <button class="menu-btn" aria-label="Menu" onclick="document.getElementById('menu').classList.toggle('open')">☰</button>
+  </div>
+</header>
+
+<!-- ======================= 404 ======================= -->
+<main class="page404">
+  <div class="wrap">
+    <div class="crest404"><img src="/img/logo-schild.png" alt="Mosae Motoren schild" width="434" height="543"></div>
+    <div class="eyebrow">Fout 404</div>
+    <h1>Deze pagina <b>bestaat niet</b></h1>
+    <p>De link klopt niet of de pagina is verplaatst. Zocht u een motor? Dan is die misschien al verkocht. Bekijk onze actuele collectie of neem contact met ons op.</p>
+    <div class="hero-cta">
+      <a href="/#collectie" class="btn btn-primary arrow">Bekijk collectie</a>
+      <a href="/#contact" class="btn btn-ghost">Neem contact op</a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap f-top">
+    <div class="f-brand">
+      <a href="/" class="f-logo" aria-label="Mosae Motoren"><span class="shield"><img src="/img/logo-schild.webp" alt="Mosae Motoren" width="1600" height="2000"></span><span class="f-word"><img src="/img/logo.png" alt="" width="1018" height="180"></span></a>
+      <p>Persoonlijke motorhandel op afspraak in Maastricht. Een zorgvuldig geselecteerd aanbod van kwalitatieve occasions, vooraf getest en gecontroleerd.</p>
+      <a class="f-social" href="https://www.instagram.com/mosaemotoren/" target="_blank" rel="noopener" aria-label="Volg Mosae Motoren op Instagram">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="1" fill="currentColor" stroke="none"/></svg>
+        <span>Volg ons op Instagram</span>
+      </a>
+      <small>KvK 42225546 · BTW NL005599334B89</small>
+    </div>
+    <nav class="f-col" aria-label="Navigatie">
+      <h4>Navigatie</h4>
+      <ul>
+        <li><a href="/#collectie">Collectie</a></li>
+        <li><a href="/#over-ons">Over ons</a></li>
+        <li><a href="/#contact">Afspraak maken</a></li>
+      </ul>
+    </nav>
+    <nav class="f-col" aria-label="Juridisch">
+      <h4>Juridisch</h4>
+      <ul>
+        <li><a href="/disclaimer.html">Disclaimer</a></li>
+        <li><a href="/algemene-voorwaarden.html">Algemene voorwaarden</a></li>
+        <li><a href="/privacybeleid.html">Privacybeleid</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="f-bottom">
+    <div class="wrap">© <span id="yr"></span> Mosae Motoren — Maastricht</div>
+  </div>
+</footer>
+
+<script>
+document.getElementById("yr").textContent = new Date().getFullYear();
+document.querySelectorAll("#menu a").forEach(a => a.onclick = () => document.getElementById("menu").classList.remove("open"));
+</script>
+</body>
+</html>
