@@ -131,6 +131,7 @@ if (!m) {
           ${badge}
           ${fotos.length ? `<img id="g-img" src="${esc(fotos[0])}" alt="${esc(naam)}">` : `<div class="g-empty">${BIKE_SVG}<span>Foto's volgen binnenkort</span></div>`}
           ${fotos.length > 1 ? `<button class="g-nav prev" aria-label="Vorige foto">‹</button><button class="g-nav next" aria-label="Volgende foto">›</button><span class="g-count" id="g-count">1 / ${fotos.length}</span>` : ""}
+          ${fotos.length ? `<button class="g-zoom" id="g-zoom" aria-label="Foto vergroten"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg><span>Vergroten</span></button>` : ""}
         </div>
         ${thumbs}
       </div>
@@ -202,16 +203,54 @@ if (!m) {
 
   <div class="wrap d-back"><a href="index.html#collectie">← Terug naar de collectie</a></div>`;
 
-  /* ---- fotogalerij ---- */
-  if (fotos.length > 1) {
+  /* ---- fotogalerij + lightbox ---- */
+  if (fotos.length) {
     let i = 0;
     const img = document.getElementById("g-img"), cnt = document.getElementById("g-count");
     const tb = [...document.querySelectorAll(".thumbs button")];
-    const ga = n => { i = (n + fotos.length) % fotos.length; img.src = fotos[i]; cnt.textContent = `${i+1} / ${fotos.length}`; tb.forEach((b, j) => b.classList.toggle("active", j === i)); };
-    document.querySelector(".g-nav.prev").onclick = () => ga(i - 1);
-    document.querySelector(".g-nav.next").onclick = () => ga(i + 1);
-    tb.forEach(b => b.onclick = () => ga(+b.dataset.i));
-    document.addEventListener("keydown", e => { if (e.key === "ArrowLeft") ga(i - 1); if (e.key === "ArrowRight") ga(i + 1); });
+    // hele foto voor de lightbox: "naam-groot.jpg" naast "naam.jpg"; bestaat die niet, dan de gewone foto
+    const groot = f => f.replace(/(\.\w+)$/, "-groot$1");
+
+    const lb = document.createElement("div");
+    lb.className = "lb"; lb.hidden = true;
+    lb.setAttribute("role", "dialog"); lb.setAttribute("aria-modal", "true"); lb.setAttribute("aria-label", "Foto's van de " + naam);
+    lb.innerHTML = `<button class="lb-x" aria-label="Sluiten">×</button>
+      ${fotos.length > 1 ? `<button class="lb-nav prev" aria-label="Vorige foto">‹</button><button class="lb-nav next" aria-label="Volgende foto">›</button>` : ""}
+      <img class="lb-img" alt="${esc(naam)}"><span class="lb-count"></span>`;
+    document.body.appendChild(lb);
+    const lbImg = lb.querySelector(".lb-img"), lbCnt = lb.querySelector(".lb-count");
+    lbImg.onerror = () => { if (lbImg.src.includes("-groot")) lbImg.src = fotos[i]; };
+
+    const ga = n => {
+      i = (n + fotos.length) % fotos.length;
+      img.src = fotos[i];
+      if (cnt) cnt.textContent = `${i+1} / ${fotos.length}`;
+      tb.forEach((b, j) => b.classList.toggle("active", j === i));
+      if (!lb.hidden) { lbImg.src = groot(fotos[i]); lbCnt.textContent = fotos.length > 1 ? `${i+1} / ${fotos.length}` : ""; }
+    };
+    const open = () => { lb.hidden = false; document.body.style.overflow = "hidden"; ga(i); lb.querySelector(".lb-x").focus(); };
+    const dicht = () => { lb.hidden = true; document.body.style.overflow = ""; document.getElementById("g-zoom").focus(); };
+
+    img.onclick = open;
+    document.getElementById("g-zoom").onclick = open;
+    lb.querySelector(".lb-x").onclick = dicht;
+    lb.onclick = e => { if (e.target === lb) dicht(); };
+    if (fotos.length > 1) {
+      document.querySelector(".g-nav.prev").onclick = () => ga(i - 1);
+      document.querySelector(".g-nav.next").onclick = () => ga(i + 1);
+      lb.querySelector(".lb-nav.prev").onclick = () => ga(i - 1);
+      lb.querySelector(".lb-nav.next").onclick = () => ga(i + 1);
+      tb.forEach(b => b.onclick = () => ga(+b.dataset.i));
+      // vegen op de telefoon
+      let x0 = null;
+      lb.addEventListener("touchstart", e => { x0 = e.touches[0].clientX; }, { passive: true });
+      lb.addEventListener("touchend", e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) ga(dx < 0 ? i + 1 : i - 1); x0 = null; });
+    }
+    document.addEventListener("keydown", e => {
+      if (!lb.hidden && e.key === "Escape") dicht();
+      if (fotos.length > 1 && e.key === "ArrowLeft") ga(i - 1);
+      if (fotos.length > 1 && e.key === "ArrowRight") ga(i + 1);
+    });
     ga(0);
   }
 
